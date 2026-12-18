@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rättsläge och metod – Plainproof prismodelltest</title>
+<meta name="description" content="Fyra avgöranden från Högsta förvaltningsdomstolen om golvpris, prisplatå, prisrelation och negativa priser, och hur simuleringen räknar.">
+<link rel="stylesheet" href="assets/style.css">
+<!-- MÄTNING (aktiveras vid publicering, kakfri, D-044): klistra in webbplatsens skriptrad från mätkontot här. Knappar och kassalänk är märkta med data-umami-event. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b5ca1f3b-8210-454f-b77b-440663be75fb"></script>
+</head>
+<body>
+<p class="disclaimer" role="note"><strong>Viktigt:</strong> Matematiskt analysstöd med påhittade exempel – inte juridisk rådgivning. Ni ansvarar själva för er upphandling och för att kontrollera rättsläget.</p>
+<header class="site-header">
+<a class="brand" href="index.html">Plainproof <span>prismodelltest</span></a>
+<nav aria-label="Huvudmeny"><a href="index.html">Stresstest</a> <a href="om.html" aria-current="page">Rättsläge och metod</a> <a href="pris.html">Pris</a></nav>
+</header>
+<main>
+<h1>Rättsläge och metod</h1>
+<p class="lead">Fyra avgöranden från Högsta förvaltningsdomstolen (HFD) drar gränsen för vad en beställare får göra mot taktisk prissättning. Två motmedel är underkända och två är godkända.</p>
+
+<h2>De fyra avgörandena</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Avgörande</th><th>Mål nr</th><th>Datum</th><th>Vad domstolen kom fram till</th><th>Utfall för motmedlet</th></tr></thead>
+<tbody>
+<tr class="hit"><td><a href="https://lagen.nu/dom/hfd/2018:50" rel="noopener noreferrer">HFD 2018 ref. 50</a></td><td>5924-17</td><td>2018-06-25</td><td>Ett obligatoriskt krav att anbud med timpris under en viss nivå inte antas (golvpris) är i princip inte förenligt med upphandlingslagstiftningen. Låga anbud ska prövas ett och ett enligt reglerna om onormalt låga anbud.</td><td>Underkänt</td></tr>
+<tr class="fair"><td><a href="https://lagen.nu/dom/hfd/2020:24" rel="noopener noreferrer">HFD 2020 ref. 24</a></td><td>6102-19</td><td>2020-05-08</td><td>Ett krav att à-priset för ett större mängdintervall inte får vara högre än för ett mindre är tillåtet. Det är inget golvpris, eftersom ingen absolut nedre gräns sätts.</td><td>Godkänt</td></tr>
+<tr class="hit"><td><a href="https://lagen.nu/dom/hfd/2022:41" rel="noopener noreferrer">HFD 2022 ref. 41</a></td><td>3566-21</td><td>2022-10-18</td><td>En utvärderingsmodell där alla anbud på eller under ett visst belopp fick full prispoäng är inte förenlig med regelverket. Priset får inte sluta påverka utvärderingen under en viss nivå.</td><td>Underkänt</td></tr>
+<tr class="fair"><td><a href="https://lagen.nu/dom/hfd/2023:7" rel="noopener noreferrer">HFD 2023 ref. 7</a></td><td>766-22</td><td>2023-02-03</td><td>Ett obligatoriskt krav som förbjuder negativa delpriser är tillåtet. Golvet ligger på noll, så leverantören kan fortfarande erbjuda gratis utförande.</td><td>Godkänt</td></tr>
+</tbody></table></div>
+<p class="small">Sammanfattningarna är våra egna och korta. Läs avgörandena i sin helhet via länkarna (lagen.nu) innan ni lutar er mot dem. Senast lästa 2026-12-18. Kammarrätterna har byggt vidare på avgörandena i enskilda mål; de återges inte här.</p>
+
+<h2>Hur fällorna hänger ihop med avgörandena</h2>
+<ul>
+<li><strong>Fälla 1</strong> visar varför golvpriset frestar – och att det, förutom att vara underkänt, inte löser problemet. Det som löser det är att vikterna speglar den volym som faktiskt ska avropas.</li>
+<li><strong>Fälla 2</strong> är prisplatån från 2022 års avgörande med påhittade tal. Simuleringen visar den ekonomiska följden: ingen bjuder under gränsen.</li>
+<li><strong>Fälla 3</strong> är en matematisk egenskap hos relativa modeller. Inget av de fyra avgörandena tar ställning till den, och vi påstår inte att modellen är otillåten.</li>
+</ul>
+
+<h2>Metod</h2>
+<ul>
+<li>Varje körning drar 10 000 scenarier med en slumpgenerator som styrs av ett frö. Samma frö och samma inmatning ger exakt samma resultat, så en siffra går alltid att återskapa.</li>
+<li>Anbudsgivarnas kostnader, kvalitet och verkliga volymer dras ur enkla fördelningar som står beskrivna under varje fälla. De är antaganden, inte mätningar av en marknad.</li>
+<li>I fälla 1 väljer taktikern det anbud som ger lägst utvärderingspris för en given verklig intäkt, inom golv och tak. I fälla 2 antas anbudsgivare med lägre kostnad lägga sitt pris på platågränsen. I fälla 3 prövas tjugo olika lockbetespriser per scenario.</li>
+<li>Resultaten säger hur en modell beter sig under antagandena. De säger inte hur en verklig upphandling kommer att gå, och inte om en modell är tillåten.</li>
+</ul>
+<p>Koden som räknar ligger öppet i <a href="https://github.com/plainproof/prismodelltest/blob/main/assets/sim.js" rel="noopener noreferrer">assets/sim.js</a>.</p>
+
+<h2>Vilka vi är</h2>
+<p>Plainproof är ett litet varumärke som publicerar verktyg och underlag inom regelefterlevnad och upphandling. Sidan är sammanställd med AI-stöd. Vi ger inte juridisk rådgivning och svarar inte för hur verktyget används.</p>
+
+<h2>Rättelser</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Datum</th><th>Version</th><th>Ändring</th></tr></thead>
+<tbody><tr><td>2026-12-18</td><td>0.2</td><td>Kakfri besöks- och händelsemätning tillagd (D-044). Köpknapparna går till kassasidan. Rättsläget omläst, oförändrat.</td></tr>
+<tr><td>2026-11-27</td><td>0.1</td><td>Första versionen.</td></tr></tbody>
+</table></div>
+<p>Har ni hittat ett fel? <a href="https://github.com/plainproof/prismodelltest/issues" rel="noopener noreferrer">Öppna ett ärende (Issue) i Plainproofs repo</a>. Ärenden är offentliga – skriv inga uppgifter om pågående upphandlingar.</p>
+
+<h2>Licens</h2>
+<p>Texterna får återanvändas enligt CC BY 4.0 med källan angiven. Koden i <code>assets/</code> är fri att använda enligt MIT-licensen. Se <a href="https://github.com/plainproof/prismodelltest/blob/main/LICENSE.md" rel="noopener noreferrer">LICENSE.md</a>.</p>
+</main>
+<footer class="site-footer">
+<p><strong>Plainproof</strong> · version 0.2 · byggd 2026-12-18 · rättsläget senast läst 2026-12-18</p>
+<p>Matematiskt analysstöd – inte juridisk rådgivning. Sammanställt med AI-stöd. Alla exempel är påhittade.</p>
+<p>Fel eller synpunkter: <a href="https://github.com/plainproof/prismodelltest/issues" rel="noopener noreferrer">öppna ett ärende (Issue) i Plainproofs repo</a></p>
+</footer>
+</body>
+</html>

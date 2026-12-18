@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stresstest för utvärderingsmodeller i offentlig upphandling – Plainproof</title>
+<meta name="description" content="Pröva en utvärderingsmodell mot 10 000 simulerade anbud innan upphandlingen annonseras. Tre klassiska fällor: taktisk prissättning, prisplatå och relativ poängsättning. Körs i webbläsaren.">
+<link rel="stylesheet" href="assets/style.css">
+<!-- MÄTNING (aktiveras vid publicering, kakfri, D-044): klistra in webbplatsens skriptrad från mätkontot här. Knappar och kassalänk är märkta med data-umami-event. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b5ca1f3b-8210-454f-b77b-440663be75fb"></script>
+</head>
+<body>
+<p class="disclaimer" role="note"><strong>Viktigt:</strong> Matematiskt analysstöd med påhittade exempel – inte juridisk rådgivning. Ni ansvarar själva för er upphandling och för att kontrollera rättsläget.</p>
+<header class="site-header">
+<a class="brand" href="index.html">Plainproof <span>prismodelltest</span></a>
+<nav aria-label="Huvudmeny"><a href="index.html" aria-current="page">Stresstest</a> <a href="om.html">Rättsläge och metod</a> <a href="pris.html">Pris</a></nav>
+</header>
+<main>
+<h1>Går er utvärderingsmodell att spela bort?</h1>
+<p class="lead">Välj en av tre klassiska fällor, ändra siffrorna om du vill och kör 10 000 simulerade anbud. Du ser hur ofta fel anbud vinner, vad det kostar och ett konkret motexempel.</p>
+<p class="small">Allt räknas i din webbläsare. Inget du skriver in skickas någonstans, och sidan använder varken kakor eller spårning. Exemplen är påhittade.</p>
+
+<div class="tabs" role="tablist" aria-label="Fällor">
+<button type="button" role="tab" id="tab1" aria-controls="panel1" aria-selected="true">1. Timpriser med fel vikter</button>
+<button type="button" role="tab" id="tab2" aria-controls="panel2" aria-selected="false">2. Prisplatån</button>
+<button type="button" role="tab" id="tab3" aria-controls="panel3" aria-selected="false">3. Lockbetet i relativ modell</button>
+</div>
+
+<section class="panel" id="panel1" role="tabpanel" aria-labelledby="tab1">
+<h2>Fälla 1: timpriser med fel vikter</h2>
+<p>Ett ramavtal för konsulttjänster utvärderas på ett viktat timpris för tre roller. Vikterna i utvärderingen stämmer inte med hur timmarna brukar avropas. En anbudsgivare som känner uppdraget lägger 1 kr på rollen som väger tungt och sällan används, och tar igen det på de andra.</p>
+<fieldset>
+<legend>Modellen</legend>
+<div class="tablewrap"><table>
+<thead><tr><th>Roll</th><th>Vikt i utvärderingen</th><th>Förväntad andel av timmarna</th><th>Marknadskostnad, kr per timme</th></tr></thead>
+<tbody>
+<tr><td>Juniorkonsult</td><td><input type="number" id="t1w0" value="60" min="0" step="1" aria-label="Vikt juniorkonsult"></td><td><input type="number" id="t1u0" value="20" min="0" step="1" aria-label="Andel juniorkonsult"></td><td><input type="number" id="t1c0" value="700" min="1" step="10" aria-label="Kostnad juniorkonsult"></td></tr>
+<tr><td>Seniorkonsult</td><td><input type="number" id="t1w1" value="30" min="0" step="1" aria-label="Vikt seniorkonsult"></td><td><input type="number" id="t1u1" value="40" min="0" step="1" aria-label="Andel seniorkonsult"></td><td><input type="number" id="t1c1" value="1000" min="1" step="10" aria-label="Kostnad seniorkonsult"></td></tr>
+<tr><td>Expert</td><td><input type="number" id="t1w2" value="10" min="0" step="1" aria-label="Vikt expert"></td><td><input type="number" id="t1u2" value="40" min="0" step="1" aria-label="Andel expert"></td><td><input type="number" id="t1c2" value="1400" min="1" step="10" aria-label="Kostnad expert"></td></tr>
+</tbody></table></div>
+<div class="grid">
+<label class="f"><span>Avropade timmar per år</span><input type="number" id="t1hours" value="2000" min="1" step="100"></label>
+<label class="f"><span>Taktikerns påslag utöver ett normalt anbud, %</span><input type="number" id="t1extra" value="10" min="0" step="1"></label>
+<label class="f"><span>Takpris per roll, gånger marknadskostnaden</span><input type="number" id="t1cap" value="2" min="1" step="0.1"></label>
+</div>
+<p class="small">Vikter och andelar räknas om så att de summerar till 100 %. Fyra övriga anbud prissätter efter kostnad med 5–20 % påslag.</p>
+</fieldset>
+<p class="actions"><button type="button" class="btn" id="run1" data-umami-event="demokorning-falla-1">Kör 10 000 scenarier</button></p>
+<div class="result" id="t1out" hidden aria-live="polite"></div>
+</section>
+
+<section class="panel" id="panel2" role="tabpanel" aria-labelledby="tab2" hidden>
+<h2>Fälla 2: prisplatån</h2>
+<p>Pris ger högst 60 poäng och kvalitet högst 40. För att slippa orimligt låga anbud får alla anbud på eller under en viss nivå full prispoäng. Följden är att ingen bjuder under nivån, och bland dem som ligger där avgör kvaliteten ensam.</p>
+<fieldset>
+<legend>Modellen</legend>
+<div class="grid">
+<label class="f"><span>Platågräns, kr (full prispoäng på eller under)</span><input type="number" id="t2limit" value="500000" min="1000" step="10000"></label>
+<label class="f"><span>Antal anbud</span><input type="number" id="t2bidders" value="5" min="2" max="12" step="1"></label>
+<label class="f"><span>Påslag på kostnad när platån saknas, %</span><input type="number" id="t2margin" value="10" min="0" step="1"></label>
+</div>
+<p class="small">Jämförelsen är samma modell utan platå: prispoängen fortsätter att öka när priset sjunker under gränsen. Anbudsgivarnas kostnader dras mellan 55 % och 125 % av gränsen, och dyrare leverantörer har i snitt något högre kvalitet.</p>
+</fieldset>
+<p class="actions"><button type="button" class="btn" id="run2" data-umami-event="demokorning-falla-2">Kör 10 000 scenarier</button></p>
+<div class="result" id="t2out" hidden aria-live="polite"></div>
+</section>
+
+<section class="panel" id="panel3" role="tabpanel" aria-labelledby="tab3" hidden>
+<h2>Fälla 3: lockbetet i en relativ modell</h2>
+<p>Prispoängen räknas relativt det lägsta anbudet: 60 × lägsta pris ÷ eget pris. Då beror avståndet mellan två anbud på vad ett tredje har bjudit. Ett mycket lågt anbud som aldrig kan vinna själv – ett lockbete – kan räcka för att byta vinnare mellan de seriösa.</p>
+<fieldset>
+<legend>Modellen</legend>
+<div class="grid">
+<label class="f"><span>Antal seriösa anbud</span><input type="number" id="t3serious" value="3" min="2" max="8" step="1"></label>
+<label class="f"><span>Lockbetets lägsta pris, % av lägsta seriösa pris</span><input type="number" id="t3min" value="50" min="10" max="99" step="5"></label>
+<label class="f"><span>Lockbetets kvalitetspoäng (0–40)</span><input type="number" id="t3qual" value="0" min="0" max="40" step="1"></label>
+</div>
+<p class="small">Seriösa anbud dras mellan 800 000 kr och 1 300 000 kr, och dyrare anbud har i snitt högre kvalitet. Ett lägre lockbete än gränsen antas bli förkastat som onormalt lågt. Jämförelsen är en absolut modell där prispoängen räknas mot ett fast referenspris.</p>
+</fieldset>
+<p class="actions"><button type="button" class="btn" id="run3" data-umami-event="demokorning-falla-3">Kör 10 000 scenarier</button></p>
+<div class="result" id="t3out" hidden aria-live="polite"></div>
+</section>
+
+<fieldset>
+<legend>Reproducerbarhet</legend>
+<div class="grid">
+<label class="f"><span>Slumpfrö (samma frö ger samma resultat)</span><input type="number" id="seed" value="20261127" min="1" step="1"></label>
+</div>
+</fieldset>
+
+<h2>Det här är en demo</h2>
+<p>Sidan visar tre förenklade fällor med påhittade tal. Fullversionen är tänkt att läsa er egen prisbilaga i Excel, köra på er egen dator så att sekretessbelagt underlag aldrig lämnar den, och ge en rapport med motexempel som går att återskapa siffra för siffra. Den finns inte att köpa ännu. <a href="pris.html">Se pris och vad som ingår</a>.</p>
+</main>
+<footer class="site-footer">
+<p><strong>Plainproof</strong> · version 0.2 · byggd 2026-12-18 · rättsläget senast läst 2026-12-18</p>
+<p>Matematiskt analysstöd – inte juridisk rådgivning. Sammanställt med AI-stöd. Alla exempel är påhittade.</p>
+<p>Fel eller synpunkter: <a href="https://github.com/plainproof/prismodelltest/issues" rel="noopener noreferrer">öppna ett ärende (Issue) i Plainproofs repo</a></p>
+</footer>
+<script src="assets/sim.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

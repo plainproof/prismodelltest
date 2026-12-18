@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pris – Plainproof prismodelltest</title>
+<meta name="description" content="Stresstest av utvärderingsmodeller på er egen prisbilaga: 9 900 kr per år och konsultlicens eller 2 490 kr per enskild upphandling.">
+<link rel="stylesheet" href="assets/style.css">
+<!-- MÄTNING (aktiveras vid publicering, kakfri, D-044): klistra in webbplatsens skriptrad från mätkontot här. Knappar och kassalänk är märkta med data-umami-event. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b5ca1f3b-8210-454f-b77b-440663be75fb"></script>
+</head>
+<body>
+<p class="disclaimer" role="note"><strong>Viktigt:</strong> Matematiskt analysstöd med påhittade exempel – inte juridisk rådgivning. Ni ansvarar själva för er upphandling och för att kontrollera rättsläget.</p>
+<header class="site-header">
+<a class="brand" href="index.html">Plainproof <span>prismodelltest</span></a>
+<nav aria-label="Huvudmeny"><a href="index.html">Stresstest</a> <a href="om.html">Rättsläge och metod</a> <a href="pris.html" aria-current="page">Pris</a></nav>
+</header>
+<main>
+<h1>Pris</h1>
+<p class="lead">Demon på startsidan räknar på påhittade tal. Fullversionen räknar på er egen prisbilaga, på er egen dator.</p>
+
+<div class="cards">
+<div class="card">
+<h3>Konsultlicens</h3>
+<p class="price">9 900 kr per år</p>
+<p>En namngiven användare, obegränsat antal upphandlingar under licensåret. Exklusive moms.</p>
+<p class="actions"><a class="btn" href="kassa.html" data-umami-event="kopklick-licens">Köp konsultlicens</a></p>
+</div>
+<div class="card">
+<h3>Enskild upphandling</h3>
+<p class="price">2 490 kr</p>
+<p>En körning av en prisbilaga med rapport. Exklusive moms.</p>
+<p class="actions"><a class="btn" href="kassa.html" data-umami-event="kopklick-korning">Köp en körning</a></p>
+</div>
+</div>
+
+<h2>Vad som ingår</h2>
+<ul>
+<li>Ett program som läser prisbilagan i Excel och er utvärderingsmodell: viktade priser, poängmodeller, mervärdesmodeller och relativa modeller.</li>
+<li>10 000 simulerade anbud per körning, där en del anbudsgivare prissätter efter kostnad och en del försöker spela modellen.</li>
+<li>En rapport i PDF och Excel med hur ofta fel anbud vinner, vad det kostar och konkreta motexempel som går att återskapa med samma slumpfrö.</li>
+<li>Kontroller mot de fyra avgörandena på sidan <a href="om.html">Rättsläge och metod</a>: absolut nedre prisgräns, prisplatå, negativa priser och prisrelationskrav.</li>
+<li>Allt körs lokalt. Förfrågningsunderlag och prisbilagor lämnar aldrig er dator.</li>
+</ul>
+
+<h2>Vad som inte ingår</h2>
+<ul>
+<li>Juridisk rådgivning eller en bedömning av om er modell är tillåten.</li>
+<li>Stöd på plats, utbildning eller granskning av övriga upphandlingsdokument.</li>
+</ul>
+
+<div class="note"><p class="note-title">Ärligt läge</p>
+<p>Fullversionen är inte byggd ännu. Knapparna ovan leder till en sida som säger just det. Vi bygger om tillräckligt många går dit – det är så vi mäter om verktyget ska finnas.</p></div>
+
+<p class="small">Som jämförelse kostar en tvådagarskurs i utvärderingsmodeller omkring 12 000–13 000 kr per deltagare exklusive moms hos svenska kursanordnare (lästa 2026-11-27).</p>
+</main>
+<footer class="site-footer">
+<p><strong>Plainproof</strong> · version 0.2 · byggd 2026-12-18 · rättsläget senast läst 2026-12-18</p>
+<p>Matematiskt analysstöd – inte juridisk rådgivning. Sammanställt med AI-stöd. Alla exempel är påhittade.</p>
+<p>Fel eller synpunkter: <a href="https://github.com/plainproof/prismodelltest/issues" rel="noopener noreferrer">öppna ett ärende (Issue) i Plainproofs repo</a></p>
+</footer>
+</body>
+</html>
